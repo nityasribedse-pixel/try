@@ -6,11 +6,11 @@ import UserIcon from './icons/UserIcon';
 
 interface HeaderProps {
   user: User | null;
-  onSignIn: () => void;
+  onSignInClick: () => void;
   onSignOut: () => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ user, onSignIn, onSignOut }) => {
+const Header: React.FC<HeaderProps> = ({ user, onSignInClick, onSignOut }) => {
   return (
     <header className="bg-gray-900/80 backdrop-blur-sm border-b border-gray-700 sticky top-0 z-10">
       <div className="container mx-auto px-4 py-3 flex justify-between items-center">
@@ -31,7 +31,7 @@ const Header: React.FC<HeaderProps> = ({ user, onSignIn, onSignOut }) => {
             </div>
           ) : (
             <button
-              onClick={onSignIn}
+              onClick={onSignInClick}
               className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-gray-700 rounded-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-indigo-500 transition-colors"
             >
               <UserIcon className="w-5 h-5" />

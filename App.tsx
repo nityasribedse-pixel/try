@@ -7,6 +7,7 @@ import InputPanel from './components/InputPanel';
 import OutputPanel from './components/OutputPanel';
 import FileHistory from './components/FileHistory';
 import { useAuth } from './hooks/useAuth';
+import SignInModal from './components/SignInModal';
 
 const App: React.FC = () => {
   const [appState, setAppState] = useState<AppState>({
@@ -22,6 +23,7 @@ const App: React.FC = () => {
   
   const { user, signIn, signOut } = useAuth();
   const [fileHistory, setFileHistory] = useState<FileHistoryItem[]>([]);
+  const [isSignInModalOpen, setIsSignInModalOpen] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -89,9 +91,14 @@ const App: React.FC = () => {
     }
   }, [appState, user]);
 
+  const handleSignIn = (userData: { name: string; email: string; }) => {
+    signIn(userData);
+    setIsSignInModalOpen(false);
+  };
+
   return (
     <div className="min-h-screen bg-gray-900 text-gray-200 font-sans">
-      <Header user={user} onSignIn={signIn} onSignOut={signOut} />
+      <Header user={user} onSignInClick={() => setIsSignInModalOpen(true)} onSignOut={signOut} />
       <main className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4 space-y-6">
@@ -103,6 +110,11 @@ const App: React.FC = () => {
           </div>
         </div>
       </main>
+      <SignInModal
+        isOpen={isSignInModalOpen}
+        onClose={() => setIsSignInModalOpen(false)}
+        onSignIn={handleSignIn}
+      />
     </div>
   );
 };

@@ -2,6 +2,11 @@
 import { useState, useEffect } from 'react';
 import { User } from '../types';
 
+interface UserData {
+    name: string;
+    email: string;
+}
+
 export const useAuth = () => {
     const [user, setUser] = useState<User | null>(null);
 
@@ -12,10 +17,10 @@ export const useAuth = () => {
         }
     }, []);
 
-    const signIn = () => {
-        const mockUser: User = { id: '123', name: 'Learner' };
-        localStorage.setItem('dreamPathUser', JSON.stringify(mockUser));
-        setUser(mockUser);
+    const signIn = (userData: UserData) => {
+        const newUser: User = { id: userData.email, name: userData.name, email: userData.email };
+        localStorage.setItem('dreamPathUser', JSON.stringify(newUser));
+        setUser(newUser);
     };
 
     const signOut = () => {
